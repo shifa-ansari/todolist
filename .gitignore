@@ -1,0 +1,33 @@
+# Byte-compiled / optimized / DLL Files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+#Virtual environment
+venv/
+venv/
+ENV/
+.venv/
+
+# Django Stuff
+*.log
+*.pot
+*.pyc
+db.sqlite3
+media/
+staticfiles/
+
+# VS Code
+.vscode/
+
+#Pycharm
+.idea/
+
+#macOS
+.DS_Store
+
+#windows
+Thumbs.db

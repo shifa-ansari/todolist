@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Task | To-Do App</title>
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 30px; }
+        body.dark { background: #1e1e1e; color: white; }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 30px;
+            color: brown;
+        }
+
+        .confirm-box {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        body.dark .confirm-box { background: #2b2b2b; }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .delete-btn { background: #dc3545; color: white; }
+        .cancel-btn { background: #007bff; color: white; }
+
+        .toggle-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            cursor: pointer;
+            font-size: 26px;
+        }
+    </style>
+</head>
+<body>
+     <h1>✨ To-Do List App</h1>
+
+    <i class="fa-solid fa-moon toggle-btn" id="themeToggle"></i>
+
+    <div class="confirm-box">
+        <h2><i class="fa-solid fa-triangle-exclamation" style="color: #dc3545;"></i> Are you sure you want to delete this task?</h2>
+        <p><strong>{{ task.title }}</strong></p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="delete-btn"><i class="fa-solid fa-trash"></i> Delete</button>
+            <a href="{% url 'task_list' %}" class="cancel-btn" style="text-decoration:none;"><i class="fa-solid fa-xmark"></i> Cancel</a>
+        </form>
+    </div>
+
+    <script>
+        let toggleBtn = document.getElementById("themeToggle");
+        toggleBtn.onclick = () => {
+            document.body.classList.toggle("dark");
+            toggleBtn.classList.toggle("fa-sun");
+            toggleBtn.classList.toggle("fa-moon");
+        }
+    </script>
+</body>
+</html>

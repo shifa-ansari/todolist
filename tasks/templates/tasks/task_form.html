@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if form.instance.pk %}Edit Task{% else %}Add Task{% endif %} | To-Do App</title>
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            transition: 0.3s;
+        }
+
+        body.dark { background: #1e1e1e; color: white; }
+
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        body.dark .container { background: #2b2b2b; }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 30px;
+            color: brown;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: palevioletred;
+        }
+
+        form input, form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        body.dark form input, body.dark form textarea {
+            background: #3a3a3a;
+            border: 1px solid #555;
+            color: white;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover { opacity: 0.9; }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .back-btn:hover { text-decoration: underline; }
+
+        .toggle-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            cursor: pointer;
+            font-size: 26px;
+        }
+
+    </style>
+</head>
+<body>
+      <h1>✨ To-Do List App</h1>
+
+    <!-- Toggle theme -->
+    <i class="fa-solid fa-moon toggle-btn" id="themeToggle"></i>
+
+    <div class="container">
+        <h2>{% if form.instance.pk %}Edit Task{% else %}Add Task{% endif %}</h2>
+
+        <a class="back-btn" href="{% url 'task_list' %}"><i class="fa-solid fa-arrow-left"></i> Back to List</a>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">
+                {% if form.instance.pk %}<i class="fa-solid fa-pen-to-square"></i> Update{% else %}<i class="fa-solid fa-plus"></i> Add{% endif %}
+            </button>
+        </form>
+    </div>
+
+    <script>
+        let toggleBtn = document.getElementById("themeToggle");
+        toggleBtn.onclick = () => {
+            document.body.classList.toggle("dark");
+            toggleBtn.classList.toggle("fa-sun");
+            toggleBtn.classList.toggle("fa-moon");
+        }
+    </script>
+</body>
+</html>
